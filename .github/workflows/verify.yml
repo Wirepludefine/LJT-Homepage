@@ -1,0 +1,37 @@
+name: Verify Jekyll site content
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.1'
+          bundler-cache: true
+      - name: Build with Jekyll
+        run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+      - name: Show site content summary
+        run: |
+          echo "=== PAGE TITLE ==="
+          grep -o '<title>[^<]*' _site/index.html | head -1
+          echo "=== ABOUT: name count ==="
+          grep -c "Junteng Liu" _site/index.html
+          echo "=== ABOUT: publication titles ==="
+          grep -c "SynLogic" _site/index.html
+          grep -c "Perception Bottleneck" _site/index.html
+          grep -c "Universal Truthfulness Hyperplane" _site/index.html
+          grep -c "In-Context Sharpness" _site/index.html
+          grep -c "C-Eval" _site/index.html
+          grep -c "Composing Parameter-Efficient Modules" _site/index.html
+          echo "=== PUBLICATIONS PAGE: titles ==="
+          grep -o '<h2 class="archive__item-title"[^>]*>[^<]*' _site/publications/index.html | sed 's/.*>//'
+          echo "=== GENERATED PAGES ==="
+          find _site -name index.html | sort

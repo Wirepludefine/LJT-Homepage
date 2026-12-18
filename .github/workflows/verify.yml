@@ -22,16 +22,19 @@ jobs:
         run: |
           echo "=== PAGE TITLE ==="
           grep -o '<title>[^<]*' _site/index.html | head -1
-          echo "=== ABOUT: name count ==="
-          grep -c "Junteng Liu" _site/index.html
+          echo "=== ABOUT: key facts present ==="
+          for t in "Junteng Liu" "HKUST NLP Group" "Shanghai Jiao Tong University" "MINIMAX" "Tencent WXG" "Shanghai AI Lab" "Zhiyuan Honor Scholarship" "jliugi@connect.ust.hk" "Vicent0205" "Google Scholar" "junteng88716710" "LLM Reasoning and Reinforcement Learning" "Hallucination in Vision-Language Models" "LLM Truthfulness and Interpretability" "Natural Language Processing" "Machine Learning"; do
+            printf "%s: " "$t"; grep -c "$t" _site/index.html || true
+          done
           echo "=== ABOUT: publication titles ==="
-          grep -c "SynLogic" _site/index.html
-          grep -c "Perception Bottleneck" _site/index.html
-          grep -c "Universal Truthfulness Hyperplane" _site/index.html
-          grep -c "In-Context Sharpness" _site/index.html
-          grep -c "C-Eval" _site/index.html
-          grep -c "Composing Parameter-Efficient Modules" _site/index.html
+          for t in "SynLogic" "Perception Bottleneck" "Universal Truthfulness Hyperplane" "In-Context Sharpness" "C-Eval" "Composing Parameter-Efficient Modules"; do
+            printf "%s: " "$t"; grep -c "$t" _site/index.html || true
+          done
           echo "=== PUBLICATIONS PAGE: titles ==="
-          grep -o '<h2 class="archive__item-title"[^>]*>[^<]*' _site/publications/index.html | sed 's/.*>//'
+          for t in "SynLogic" "Perception Bottleneck" "Universal Truthfulness Hyperplane" "In-Context Sharpness" "C-Eval" "Composing Parameter-Efficient Modules"; do
+            printf "%s: " "$t"; grep -c "$t" _site/publications/index.html || true
+          done
+          echo "=== PUBLICATION PAGES ==="
+          find _site/publication -name index.html | sort
           echo "=== GENERATED PAGES ==="
           find _site -name index.html | sort

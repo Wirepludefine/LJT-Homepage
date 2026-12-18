@@ -10,7 +10,7 @@ title_separator          : "-"
 name                     : &name "Junteng Liu"
 description              : &description "Junteng Liu's academic homepage"
 url                      : https://Wirepludefine.github.io
-baseurl                  : ""
+baseurl                  : "/LJT-Homepage"
 repository               : "Wirepludefine/LJT-Homepage"
 
 # Site Author
